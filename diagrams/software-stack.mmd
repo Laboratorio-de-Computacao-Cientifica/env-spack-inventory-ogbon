@@ -1,0 +1,11 @@
+flowchart TB
+    APP["Aplicações científicas<br/>carga do usuário"]
+    FW["Frameworks / domínio<br/>madagascar 4.2 · cwp 44R28 · seisspace · seisunix<br/>(não verificado: TensorFlow/PyTorch)"]
+    PAR["Paralelismo<br/>OpenMPI 4.1.8 / 5.0.10 · Intel MPI 2021.17<br/>HPC-X 24.11 · UCX 1.20.0-cuda-12.6 · UCC 1.7.0<br/>OpenMP · CUDA 12.6"]
+    COMP["Compiladores<br/>GCC 8.5.0 (sistema) · GCC 13.4.0 / 14.3.0 (Lmod)<br/>Intel oneAPI compiler 2025.3.2 · NVIDIA HPC SDK 24.11<br/>NVCC 12.6.77"]
+    PKG["Gestão de software<br/>Lmod 8.7.49 (252 entradas, 239 módulos)<br/>EasyBuild easyconfigs 5.4.1<br/>Spack 1.3.0.dev0 (clone pessoal, sem pacotes)"]
+    SCHED["Agendamento<br/>Slurm 23.11.1-BullSequana.1.1<br/>cluster ogbon"]
+    OS["Sistema operacional<br/>Red Hat Enterprise Linux 8.8<br/>kernel 4.18.0-477.27.1.el8_8.x86_64"]
+    HW["Hardware<br/>Intel Xeon Gold 6240 · 376 GiB por nó<br/>InfiniBand 100 Gb/s · Tesla V100-PCIE-32GB (login5)"]
+
+    APP --> FW --> PAR --> COMP --> PKG --> SCHED --> OS --> HW

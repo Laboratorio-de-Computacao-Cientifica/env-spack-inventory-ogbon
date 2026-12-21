@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <title>Cluster OGBON — visão geral (representação conceitual)</title>
+  <desc>Ilustração técnica esquemática baseada no inventário de 2026-12-21. Não é fotografia do equipamento.</desc>
+  <rect width="960" height="620" fill="#f7f9fc"/>
+
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#12324f">Cluster OGBON — visão geral</text>
+  <text x="20" y="48" font-size="11" fill="#5b6b7b">Representação conceitual (não é fotografia) · inventário de 2026-12-21</text>
+
+  <!-- Usuário -->
+  <rect x="380" y="70" width="200" height="46" rx="8" fill="#e8eef7" stroke="#5b7fa6"/>
+  <text x="480" y="91" text-anchor="middle" font-weight="bold" fill="#12324f">Usuário · SSH</text>
+  <text x="480" y="107" text-anchor="middle" font-size="11" fill="#3d5163">william.vianna → 192.168.19.5</text>
+  <line x1="480" y1="116" x2="480" y2="146" stroke="#5b7fa6" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Login node -->
+  <rect x="290" y="146" width="380" height="66" rx="8" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="480" y="167" text-anchor="middle" font-weight="bold" fill="#1d4a2f">login5 — nó de login</text>
+  <text x="480" y="183" text-anchor="middle" font-size="11" fill="#2d5c3f">RHEL 8.8 · 72 CPUs · 376 GiB · 3 × Tesla V100-PCIE-32GB</text>
+  <text x="480" y="199" text-anchor="middle" font-size="11" fill="#2d5c3f">CUDA 12.6 · nvcc 12.6.77 · driver 560.35.03 · InfiniBand 100 Gb/s</text>
+  <line x1="480" y1="212" x2="480" y2="242" stroke="#5b7fa6" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Slurm -->
+  <rect x="330" y="242" width="300" height="50" rx="8" fill="#efe7f7" stroke="#7a5ba6"/>
+  <text x="480" y="263" text-anchor="middle" font-weight="bold" fill="#432b63">Slurm 23.11.1-BullSequana.1.1</text>
+  <text x="480" y="279" text-anchor="middle" font-size="11" fill="#5a3f7d">ClusterName ogbon · mngt0-2 UP · mngt0-1 DOWN</text>
+
+  <!-- linhas para partições -->
+  <path d="M480 292 L480 310 L180 310 L180 330" fill="none" stroke="#5b7fa6" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M480 292 L480 310 L480 330" fill="none" stroke="#5b7fa6" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M480 292 L480 310 L800 310 L800 330" fill="none" stroke="#5b7fa6" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- cpulongc -->
+  <rect x="40" y="330" width="280" height="96" rx="8" fill="#e8eef7" stroke="#44688f"/>
+  <text x="180" y="351" text-anchor="middle" font-weight="bold" fill="#12324f">cpulongc — 9 nós de CPU</text>
+  <text x="180" y="367" text-anchor="middle" font-size="11" fill="#3d5163">324 CPUs · 3.384.000 MB</text>
+  <text x="180" y="383" text-anchor="middle" font-size="11" fill="#3d5163">c255–c263 · 36 CPUs / 376.000 MB cada</text>
+  <text x="180" y="399" text-anchor="middle" font-size="11" fill="#3d5163">sem GPU (verificado em c263)</text>
+  <text x="180" y="415" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d6b3f">AUTORIZADA à conta cpa-ia</text>
+
+  <!-- gpulongc -->
+  <rect x="340" y="330" width="280" height="96" rx="8" fill="#fdf1e3" stroke="#b5822f"/>
+  <text x="480" y="351" text-anchor="middle" font-weight="bold" fill="#6b4b13">gpulongc — 24 nós de GPU</text>
+  <text x="480" y="367" text-anchor="middle" font-size="11" fill="#7a5a22">864 CPUs · 8.812.500 MB</text>
+  <text x="480" y="383" text-anchor="middle" font-size="11" fill="#7a5a22">10 alloc · 14 idle (inclui c222 reservado)</text>
+  <text x="480" y="399" text-anchor="middle" font-size="11" fill="#7a5a22">GRES de GPU: (null) no Slurm</text>
+  <text x="480" y="415" text-anchor="middle" font-size="11" font-weight="bold" fill="#a33a2a">NÃO autorizada</text>
+
+  <!-- gputestc -->
+  <rect x="640" y="330" width="280" height="96" rx="8" fill="#fdf1e3" stroke="#b5822f"/>
+  <text x="780" y="351" text-anchor="middle" font-weight="bold" fill="#6b4b13">gputestc — 2 nós de GPU</text>
+  <text x="780" y="367" text-anchor="middle" font-size="11" fill="#7a5a22">72 CPUs · 752.000 MB</text>
+  <text x="780" y="383" text-anchor="middle" font-size="11" fill="#7a5a22">c171, c174 — ambos idle</text>
+  <text x="780" y="399" text-anchor="middle" font-size="11" fill="#7a5a22">GRES de GPU: (null) no Slurm</text>
+  <text x="780" y="415" text-anchor="middle" font-size="11" font-weight="bold" fill="#a33a2a">NÃO autorizada</text>
+
+  <!-- Armazenamento -->
+  <line x1="180" y1="426" x2="180" y2="456" stroke="#5b7fa6" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="480" y1="426" x2="480" y2="456" stroke="#5b7fa6" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="780" y1="426" x2="780" y2="456" stroke="#5b7fa6" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="40" y="456" width="880" height="78" rx="8" fill="#e9eef3" stroke="#5b6b7b"/>
+  <text x="480" y="477" text-anchor="middle" font-weight="bold" fill="#2b3a47">Armazenamento compartilhado e rede</text>
+  <text x="480" y="493" text-anchor="middle" font-size="11" fill="#3d5163">NFSv4 (10.20.200.11): /home/cimatec 120 T · /opt/share 50 T · /opt/fast 3 T · /home/petrobr 120 T</text>
+  <text x="480" y="509" text-anchor="middle" font-size="11" fill="#3d5163">Lustre via o2ib (cls01063): /scratch · /petrobr · /parceirosbr · /public — 1009 T cada</text>
+  <text x="480" y="525" text-anchor="middle" font-size="11" fill="#3d5163">InfiniBand 100 Gb/s (mlx5_2) · IPoIB 10.20.0.0/16 · bond0 192.168.19.0/24</text>
+
+  <!-- rodapé -->
+  <text x="20" y="566" font-size="11" fill="#5b6b7b">Dados verificados: sinfo/scontrol/sacctmgr, lscpu, free, df, ibstat, nvidia-smi, nvcc, module avail.</text>
+  <text x="20" y="582" font-size="11" fill="#5b6b7b">Não verificado: modelo de GPU dos nós das partições gpu* · hardware dos 34 nós restantes.</text>
+  <text x="20" y="598" font-size="11" fill="#5b6b7b">Cada nó c*: 36 CPUs (1 thread/core) e 376.000 MB no Slurm.</text>
+
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b7fa6"/>
+    </marker>
+  </defs>
+</svg>

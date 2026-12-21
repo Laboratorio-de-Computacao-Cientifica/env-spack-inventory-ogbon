@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <title>Cluster OGBON — recursos por partição (representação conceitual)</title>
+  <rect width="900" height="560" fill="#f7f9fc"/>
+
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#12324f">Recursos por partição</text>
+  <text x="20" y="48" font-size="11" fill="#5b6b7b">Verificado em 2026-12-21 · 35 nós de computação · 1.260 CPUs · 12.948.500 MB</text>
+
+  <!-- cpulongc -->
+  <text x="20" y="88" font-weight="bold" fill="#12324f">cpulongc — 324 CPUs (25,7%)</text>
+  <rect x="20" y="96" width="850" height="26" rx="4" fill="#dfe7f0"/>
+  <rect x="20" y="96" width="218" height="26" rx="4" fill="#44688f"/>
+  <text x="250" y="114" fill="#3d5163" font-size="11">9 nós · 324 CPUs · 3.384.000 MB · 8 alloc / 1 idle</text>
+
+  <!-- gpulongc -->
+  <text x="20" y="156" font-weight="bold" fill="#12324f">gpulongc — 864 CPUs (68,6%)</text>
+  <rect x="20" y="164" width="850" height="26" rx="4" fill="#dfe7f0"/>
+  <rect x="20" y="164" width="583" height="26" rx="4" fill="#b5822f"/>
+  <text x="615" y="182" fill="#3d5163" font-size="11">24 nós · 864 CPUs · 8.812.500 MB · 10 alloc / 14 idle</text>
+
+  <!-- gputestc -->
+  <text x="20" y="224" font-weight="bold" fill="#12324f">gputestc — 72 CPUs (5,7%)</text>
+  <rect x="20" y="232" width="850" height="26" rx="4" fill="#dfe7f0"/>
+  <rect x="20" y="232" width="49" height="26" rx="4" fill="#9a6f24"/>
+  <text x="87" y="250" fill="#3d5163" font-size="11">2 nós · 72 CPUs · 752.000 MB · 0 alloc / 2 idle</text>
+
+  <!-- Memória e CPUs por nó -->
+  <line x1="20" y1="288" x2="880" y2="288" stroke="#c8d3de"/>
+  <text x="20" y="310" font-weight="bold" fill="#12324f">Por nó (35 nós homogêneos no Slurm)</text>
+
+  <rect x="20" y="322" width="200" height="76" rx="6" fill="#e8eef7" stroke="#44688f"/>
+  <text x="120" y="344" text-anchor="middle" font-size="12" fill="#12324f">CPUs</text>
+  <text x="120" y="370" text-anchor="middle" font-size="26" font-weight="bold" fill="#12324f">36</text>
+  <text x="120" y="388" text-anchor="middle" font-size="11" fill="#5b6b7b">2 sockets × 18 cores</text>
+
+  <rect x="240" y="322" width="200" height="76" rx="6" fill="#e8eef7" stroke="#44688f"/>
+  <text x="340" y="344" text-anchor="middle" font-size="12" fill="#12324f">Memória</text>
+  <text x="340" y="370" text-anchor="middle" font-size="26" font-weight="bold" fill="#12324f">376 GB</text>
+  <text x="340" y="388" text-anchor="middle" font-size="11" fill="#5b6b7b">RealMemory 376000 MB</text>
+
+  <rect x="460" y="322" width="200" height="76" rx="6" fill="#efe7f7" stroke="#7a5ba6"/>
+  <text x="560" y="344" text-anchor="middle" font-size="12" fill="#432b63">Threads/core</text>
+  <text x="560" y="370" text-anchor="middle" font-size="26" font-weight="bold" fill="#432b63">1</text>
+  <text x="560" y="388" text-anchor="middle" font-size="11" fill="#5b6b7b">sem HT nos nós c*</text>
+
+  <rect x="680" y="322" width="200" height="76" rx="6" fill="#fdf1e3" stroke="#b5822f"/>
+  <text x="780" y="344" text-anchor="middle" font-size="12" fill="#6b4b13">GPUs (Slurm)</text>
+  <text x="780" y="370" text-anchor="middle" font-size="26" font-weight="bold" fill="#a33a2a">0</text>
+  <text x="780" y="388" text-anchor="middle" font-size="11" fill="#5b6b7b">Gres=(null) em todos</text>
+
+  <!-- login5 -->
+  <line x1="20" y1="420" x2="880" y2="420" stroke="#c8d3de"/>
+  <rect x="20" y="436" width="860" height="76" rx="6" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="40" y="458" font-weight="bold" fill="#1d4a2f">login5 — fora do Slurm como nó de computação</text>
+  <text x="40" y="476" font-size="11" fill="#2d5c3f">72 CPUs lógicas (2 threads/core) · 376 GiB · 0 swap · 2 NUMA nodes (191.555 + 193.526 MB)</text>
+  <text x="40" y="492" font-size="11" fill="#2d5c3f">3 × Tesla V100-PCIE-32GB (32.768 MiB cada, compute capability 7.0) — 96 GB de memória de GPU</text>
+  <text x="40" y="508" font-size="11" fill="#2d5c3f">CUDA Toolkit 12.6 · nvcc 12.6.77 · driver 560.35.03</text>
+
+  <text x="20" y="540" font-size="11" fill="#5b6b7b">Os quatro mounts Lustre (cls01063) compartilham a mesma base de OSTs: 1009 T / 72% usados — não somar.</text>
+</svg>

@@ -1,0 +1,17 @@
+flowchart TB
+    U["Usuário william.vianna<br/>grupos: william.vianna, projetos, cpa-ia"]
+
+    U --> A1["Conta cpa-ia<br/>QOS normal<br/>GrpTRES=node=4"]
+    U --> A2["Conta none (default)<br/>MaxTRES=cpu=0,node=0<br/>BLOQUEADA"]
+
+    A1 -->|"associação explícita"| P1["cpulongc<br/>AllowGroups: servicos, projetos, noc,<br/>suporte, cenpes-lde, bull, academico-cimatec<br/>9 nós · 324 CPUs"]
+    A1 -.->|"sem associação por partição"| P2["gpulongc<br/>24 nós · 864 CPUs"]
+    A1 -.->|"sem associação por partição"| P3["gputestc<br/>2 nós · 72 CPUs"]
+
+    A2 --> X["AssocMaxSubmitJobLimit<br/>submissão recusada"]
+
+    P1 --> N1["c255–c263<br/>36 CPUs cada"]
+    P2 --> N2["c177…c279<br/>36 CPUs cada"]
+    P3 --> N3["c171, c174<br/>36 CPUs cada"]
+
+    P2 --> R["reserva_hpcsi_c222<br/>c222 · conta hpcsi<br/>2026-11-25 → 2027-11-25"]

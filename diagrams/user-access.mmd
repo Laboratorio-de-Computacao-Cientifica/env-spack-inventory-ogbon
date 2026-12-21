@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph OK["AUTORIZADO / VERIFICADO"]
+        P1["cpulongc<br/>9 nós · 324 CPUs"]
+        SRUN["srun / sbatch<br/>-A cpa-ia -p cpulongc"]
+        NODES["c255–c263<br/>36 CPUs · 376.000 MB"]
+        MON["Consulta: sinfo, scontrol,<br/>squeue, sacct, sacctmgr"]
+        GPU5["login5: 3 × V100<br/>nvidia-smi · nvcc 12.6.77"]
+        FS_OK["/public, /opt/share, /opt/fast<br/>leitura"]
+    end
+
+    subgraph NO["NÃO AUTORIZADO / BLOQUEADO"]
+        P2["gpulongc (24 nós)"]
+        P3["gputestc (2 nós)"]
+        ACC["conta none (default)"]
+        ERR1["Invalid account or<br/>account/partition combination"]
+        ERR2["AssocMaxSubmitJobLimit"]
+        FS_NO["/home/cimatec, /scratch,<br/>/petrobr, /parceirosbr<br/>leitura negada (ponto de montagem)"]
+    end
+
+    USER["william.vianna<br/>conta cpa-ia"] --> SRUN
+    SRUN --> P1
+    P1 --> NODES
+    USER --> MON
+    USER --> GPU5
+    USER --> FS_OK
+
+    USER -.-> P2
+    USER -.-> P3
+    P2 -.-> ERR1
+    P3 -.-> ERR1
+    USER -.-> ACC
+    ACC -.-> ERR2
+    USER -.-> FS_NO

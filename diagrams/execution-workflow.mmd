@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor U as Usuário
+    participant L as login5 (nó de login)
+    participant S as Slurm (mngt0-2)
+    participant N as Nó de computação
+    participant F as Armazenamento
+
+    U->>L: SSH (192.168.19.5:5203)
+    U->>L: module load <software>
+    U->>L: sbatch script.slurm<br/>#SBATCH --partition=cpulongc<br/>#SBATCH --account=cpa-ia
+    L->>S: submissão (job)
+    S->>S: valida associação conta↔partição
+    alt conta cpa-ia + cpulongc
+        S->>N: aloca 36 CPUs / 376.000 MB
+        N->>F: lê dados (NFSv4 / Lustre)
+        N->>N: executa o job
+        N->>F: grava resultados
+        N-->>S: estado COMPLETED
+        S-->>U: sacct reporta o resultado
+    else partição gpulongc/gputestc (conta sem associação)
+        S-->>U: Invalid account or account/partition combination
+    else sem -A (conta default none)
+        S-->>U: AssocMaxSubmitJobLimit
+    end

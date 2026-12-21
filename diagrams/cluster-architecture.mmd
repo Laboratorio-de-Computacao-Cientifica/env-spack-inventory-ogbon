@@ -1,0 +1,24 @@
+flowchart TB
+    USER["Usuário<br/>SSH 177.47.141.151"]
+    LOGIN["login5<br/>nó de login<br/>RHEL 8.8 · 72 CPUs (2 threads/core)<br/>3 × Tesla V100-PCIE-32GB<br/>CUDA 12.6 · driver 560.35.03"]
+    SLURM["Slurm 23.11.1-BullSequana.1.1<br/>ClusterName = ogbon<br/>mngt0-2 (UP) · mngt0-1 (DOWN)"]
+
+    USER --> LOGIN
+    LOGIN --> SLURM
+
+    SLURM --> PCPU["cpulongc<br/>9 nós · 324 CPUs<br/>3.384.000 MB"]
+    SLURM --> PGPULONG["gpulongc<br/>24 nós · 864 CPUs<br/>8.812.500 MB"]
+    SLURM --> PGPUTEST["gputestc<br/>2 nós · 72 CPUs<br/>752.000 MB"]
+
+    PCPU --> NCPU["c255–c263<br/>36 CPUs/nó · 376.000 MB/nó<br/>sem GPU<br/>1 thread/core"]
+    PGPULONG --> NGPUL["c177, c183, c186, c189, c192,<br/>c195, c198, c201, c216, c219,<br/>c222, c225, c231, c234, c237,<br/>c240, c243, c246, c249, c264,<br/>c267, c270, c273, c279"]
+    PGPUTEST --> NGPUT["c171, c174"]
+
+    NGPUL --> GRES["GPUs: GRES não registrada no Slurm<br/>modelo NÃO VERIFICADO"]
+    NGPUT --> GRES
+
+    NCPU --> STORAGE["Armazenamento compartilhado<br/>NFSv4 (10.20.200.11) · Lustre o2ib (cls01063)<br/>InfiniBand 100 Gb/s"]
+    NGPUL --> STORAGE
+    NGPUT --> STORAGE
+
+    LOGIN -.->|"3 GPUs V100 locais<br/>fora do Slurm"| STORAGE

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <title>Cluster OGBON — fluxo de submissão e execução (representação conceitual)</title>
+  <rect width="900" height="620" fill="#f7f9fc"/>
+
+  <text x="20" y="28" font-size="18" font-weight="bold" fill="#12324f">Fluxo de submissão e execução</text>
+  <text x="20" y="46" font-size="11" fill="#5b6b7b">Caminho verificado para william.vianna / conta cpa-ia / partição cpulongc</text>
+
+  <!-- Colunas -->
+  <text x="120" y="76" text-anchor="middle" font-weight="bold" fill="#3d5163" font-size="12">Usuário</text>
+  <text x="330" y="76" text-anchor="middle" font-weight="bold" fill="#3d5163" font-size="12">login5</text>
+  <text x="540" y="76" text-anchor="middle" font-weight="bold" fill="#3d5163" font-size="12">Slurm (mngt0-2)</text>
+  <text x="750" y="76" text-anchor="middle" font-weight="bold" fill="#3d5163" font-size="12">Nó c* + armazenamento</text>
+
+  <!-- 1 -->
+  <rect x="40" y="96" width="160" height="46" rx="6" fill="#e8eef7" stroke="#44688f"/>
+  <text x="120" y="115" text-anchor="middle" font-size="11" fill="#12324f">SSH</text>
+  <text x="120" y="131" text-anchor="middle" font-size="11" fill="#3d5163">177.47.141.151 → :5203</text>
+  <line x1="200" y1="119" x2="250" y2="119" stroke="#5b7fa6" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="250" y="96" width="160" height="46" rx="6" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="330" y="115" text-anchor="middle" font-size="11" fill="#1d4a2f">Sessão ativa</text>
+  <text x="330" y="131" text-anchor="middle" font-size="11" fill="#2d5c3f">login5 · RHEL 8.8</text>
+
+  <!-- 2 -->
+  <line x1="330" y1="142" x2="330" y2="166" stroke="#5b7fa6" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="250" y="166" width="160" height="46" rx="6" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="330" y="185" text-anchor="middle" font-size="11" fill="#1d4a2f">module load</text>
+  <text x="330" y="201" text-anchor="middle" font-size="11" fill="#2d5c3f">gcc / openmpi / nvhpc</text>
+
+  <!-- 3 -->
+  <line x1="330" y1="212" x2="330" y2="236" stroke="#5b7fa6" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="230" y="236" width="200" height="66" rx="6" fill="#e8eef7" stroke="#44688f"/>
+  <text x="330" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="#12324f">sbatch script.slurm</text>
+  <text x="330" y="272" text-anchor="middle" font-size="10" fill="#3d5163">#SBATCH --partition=cpulongc</text>
+  <text x="330" y="287" text-anchor="middle" font-size="10" fill="#3d5163">#SBATCH --account=cpa-ia</text>
+
+  <!-- para Slurm -->
+  <line x1="430" y1="269" x2="470" y2="269" stroke="#5b7fa6" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="470" y="236" width="200" height="66" rx="6" fill="#efe7f7" stroke="#7a5ba6"/>
+  <text x="570" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="#432b63">Valida associação</text>
+  <text x="570" y="272" text-anchor="middle" font-size="10" fill="#5a3f7d">conta cpa-ia ↔ cpulongc</text>
+  <text x="570" y="287" text-anchor="middle" font-size="10" fill="#5a3f7d">QOS normal · GrpTRES=node=4</text>
+
+  <!-- caminho OK -->
+  <line x1="670" y1="269" x2="700" y2="269" stroke="#1d6b3f" stroke-width="2" marker-end="url(#arok)"/>
+  <rect x="700" y="236" width="170" height="66" rx="6" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="785" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4a2f">Aloca recursos</text>
+  <text x="785" y="272" text-anchor="middle" font-size="10" fill="#2d5c3f">36 CPUs · 376.000 MB</text>
+  <text x="785" y="287" text-anchor="middle" font-size="10" fill="#2d5c3f">nó c255–c263</text>
+
+  <!-- execução -->
+  <line x1="785" y1="302" x2="785" y2="326" stroke="#1d6b3f" stroke-width="2" marker-end="url(#arok)"/>
+  <rect x="680" y="326" width="210" height="60" rx="6" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="785" y="345" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4a2f">Execução</text>
+  <text x="785" y="361" text-anchor="middle" font-size="10" fill="#2d5c3f">lê/grava em NFSv4 e Lustre</text>
+  <text x="785" y="376" text-anchor="middle" font-size="10" fill="#2d5c3f">estado COMPLETED</text>
+
+  <!-- rejeições -->
+  <path d="M570 302 L570 326 L560 326" fill="none" stroke="#a33a2a" stroke-width="2"/>
+  <rect x="320" y="326" width="250" height="60" rx="6" fill="#fdf1e3" stroke="#b5822f"/>
+  <text x="445" y="345" text-anchor="middle" font-size="11" font-weight="bold" fill="#6b4b13">Submissão recusada</text>
+  <text x="445" y="361" text-anchor="middle" font-size="10" fill="#7a5a22">gpulongc / gputestc → Invalid account</text>
+  <text x="445" y="376" text-anchor="middle" font-size="10" fill="#7a5a22">sem -A (conta none) → AssocMaxSubmitJobLimit</text>
+
+  <line x1="445" y1="326" x2="445" y2="302" stroke="#a33a2a" stroke-width="2" marker-end="url(#arerr)"/>
+
+  <!-- resultado -->
+  <line x1="785" y1="386" x2="785" y2="410" stroke="#1d6b3f" stroke-width="2" marker-end="url(#arok)"/>
+  <rect x="690" y="410" width="190" height="42" rx="6" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="785" y="436" text-anchor="middle" font-size="11" fill="#1d4a2f">sacct → JobID, estado, Elapsed</text>
+
+  <!-- consultas -->
+  <rect x="40" y="470" width="820" height="100" rx="8" fill="#e9eef3" stroke="#5b6b7b"/>
+  <text x="60" y="492" font-weight="bold" fill="#2b3a47">Consultas de verificação</text>
+  <text x="60" y="512" font-size="11" fill="#3d5163">sinfo · sinfo -Nel · scontrol show node c263 · scontrol show partition cpulongc</text>
+  <text x="60" y="530" font-size="11" fill="#3d5163">squeue -u "$USER" · sacct -u "$USER" --starttime today</text>
+  <text x="60" y="548" font-size="11" fill="#3d5163">sacctmgr show assoc where user="$USER" · scontrol show reservation</text>
+  <text x="60" y="564" font-size="11" fill="#a33a2a">Sem -A explícito, a conta default é `none` — bloqueada por AssocMaxSubmitJobLimit (MaxTRES=cpu=0,node=0).</text>
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b7fa6"/>
+    </marker>
+    <marker id="arok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1d6b3f"/>
+    </marker>
+    <marker id="arerr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a33a2a"/>
+    </marker>
+  </defs>
+</svg>

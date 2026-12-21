@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 600" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <title>Cluster OGBON — camadas de software (representação conceitual)</title>
+  <rect width="880" height="600" fill="#f7f9fc"/>
+
+  <text x="20" y="28" font-size="18" font-weight="bold" fill="#12324f">Camadas de software</text>
+  <text x="20" y="46" font-size="11" fill="#5b6b7b">Verificado em 2026-12-21 em login5 · Lmod 8.7.49 · Slurm 23.11.1</text>
+
+  <!-- Aplicações -->
+  <rect x="60" y="66" width="760" height="48" rx="6" fill="#e8eef7" stroke="#44688f"/>
+  <text x="440" y="86" text-anchor="middle" font-weight="bold" fill="#12324f">Aplicações científicas</text>
+  <text x="440" y="104" text-anchor="middle" font-size="11" fill="#3d5163">carga do usuário (não inventariada)</text>
+
+  <!-- Domínio -->
+  <rect x="60" y="124" width="760" height="54" rx="6" fill="#e8eef7" stroke="#44688f"/>
+  <text x="440" y="144" text-anchor="middle" font-weight="bold" fill="#12324f">Ferramentas de domínio (Lmod)</text>
+  <text x="440" y="161" text-anchor="middle" font-size="11" fill="#3d5163">madagascar 4.2 · cwp 44R28 · seisspace · seisunix · reveal</text>
+  <text x="440" y="175" text-anchor="middle" font-size="11" fill="#a33a2a">TensorFlow, PyTorch, HDF5, NetCDF, PETSc, Trilinos: não disponíveis via Lmod</text>
+
+  <!-- Paralelismo -->
+  <rect x="60" y="188" width="760" height="66" rx="6" fill="#efe7f7" stroke="#7a5ba6"/>
+  <text x="440" y="208" text-anchor="middle" font-weight="bold" fill="#432b63">Paralelismo e aceleração</text>
+  <text x="440" y="225" text-anchor="middle" font-size="11" fill="#5a3f7d">OpenMPI 4.1.8 / 5.0.10 (variantes CUDA) · Intel MPI 2021.17 · HPC-X 24.11</text>
+  <text x="440" y="241" text-anchor="middle" font-size="11" fill="#5a3f7d">UCX 1.20.0-cuda-12.6 · UCC 1.7.0 · OpenMP · CUDA 12.6 · gdrcopy 2.5.2</text>
+
+  <!-- Compiladores -->
+  <rect x="60" y="264" width="760" height="66" rx="6" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="440" y="284" text-anchor="middle" font-weight="bold" fill="#1d4a2f">Compiladores</text>
+  <text x="440" y="301" text-anchor="middle" font-size="11" fill="#2d5c3f">GCC 8.5.0 (sistema) · GCC 13.4.0 e 14.3.0 (Lmod) · Intel oneAPI compiler 2025.3.2</text>
+  <text x="440" y="317" text-anchor="middle" font-size="11" fill="#2d5c3f">NVIDIA HPC SDK 24.11 (nvfortran/nvc++) · NVCC 12.6.77 (/usr/local/cuda-12.6)</text>
+
+  <!-- Gestão -->
+  <rect x="60" y="340" width="760" height="66" rx="6" fill="#fdf1e3" stroke="#b5822f"/>
+  <text x="440" y="360" text-anchor="middle" font-weight="bold" fill="#6b4b13">Gestão de software</text>
+  <text x="440" y="377" text-anchor="middle" font-size="11" fill="#7a5a22">Lmod 8.7.49 — /opt/share/modules/modulefiles · 239 módulos · nenhum carregado</text>
+  <text x="440" y="393" text-anchor="middle" font-size="11" fill="#7a5a22">EasyBuild easyconfigs 5.4.1 (/opt/share/eb) · Spack 1.3.0.dev0 em ~/spack (clone pessoal, 0 pacotes)</text>
+
+  <!-- Slurm -->
+  <rect x="60" y="416" width="760" height="54" rx="6" fill="#efe7f7" stroke="#7a5ba6"/>
+  <text x="440" y="436" text-anchor="middle" font-weight="bold" fill="#432b63">Agendamento</text>
+  <text x="440" y="453" text-anchor="middle" font-size="11" fill="#5a3f7d">Slurm 23.11.1-BullSequana.1.1 · cluster ogbon · 3 partições · 35 nós de computação</text>
+
+  <!-- SO -->
+  <rect x="60" y="480" width="760" height="48" rx="6" fill="#e9eef3" stroke="#5b6b7b"/>
+  <text x="440" y="500" text-anchor="middle" font-weight="bold" fill="#2b3a47">Sistema operacional</text>
+  <text x="440" y="517" text-anchor="middle" font-size="11" fill="#3d5163">Red Hat Enterprise Linux 8.8 · kernel 4.18.0-477.27.1.el8_8.x86_64</text>
+
+  <!-- HW -->
+  <rect x="60" y="538" width="760" height="48" rx="6" fill="#e3f1e6" stroke="#3f8f5a"/>
+  <text x="440" y="558" text-anchor="middle" font-weight="bold" fill="#1d4a2f">Hardware</text>
+  <text x="440" y="575" text-anchor="middle" font-size="11" fill="#2d5c3f">Intel Xeon Gold 6240 · 376 GB por nó · InfiniBand 100 Gb/s · Tesla V100-PCIE-32GB (login5)</text>
+</svg>
