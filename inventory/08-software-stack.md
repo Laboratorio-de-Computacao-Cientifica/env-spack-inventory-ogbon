@@ -34,7 +34,7 @@ Compiladores adicionais via Lmod (ver 8.4): GCC 13.4.0 e 14.3.0, Intel oneAPI co
 | Item | Situação | Observação |
 |---|---|---|
 | `python3` no sistema | **3.6.8** | `/usr/bin/python3` |
-| `pip3` | 9.0.3 | precificação antiga (2018) |
+| `pip3` | 9.0.3 | versão antiga (2018) |
 | Lmod `python` | 3.11.15 (default), 2.7.18 | `/opt/share/modules/modulefiles/python` |
 | Lmod `miniforge3` | 26.1.1-3 | `/opt/share/modules/modulefiles/miniforge3` |
 | Conda | `/opt/share/conda` (pkgs, envs) e `/opt/share/miniforge3` | Diretórios presentes |

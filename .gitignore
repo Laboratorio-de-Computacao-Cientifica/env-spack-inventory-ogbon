@@ -53,3 +53,6 @@ spack-build-*/
 *.tmp
 *.bak
 *.orig
+
+# Saídas brutas do inventário (regeneráveis por scripts/inventory.sh)
+data/raw/

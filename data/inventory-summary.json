@@ -1,0 +1,70 @@
+{
+  "collected_at": "2026-12-21T19:13-03:00",
+  "collector": "william.vianna",
+  "node": "login5",
+  "user": {
+    "uid": 9763,
+    "groups": [
+      "william.vianna",
+      "projetos",
+      "cpa-ia"
+    ]
+  },
+  "slurm": {
+    "cluster": "ogbon",
+    "version": "23.11.1-BullSequana.1.1",
+    "controller_primary": "mngt0-1 (DOWN)",
+    "controller_backup": "mngt0-2 (UP)"
+  },
+  "counts": {
+    "nodes_total_slurm": 43,
+    "compute_nodes": 35,
+    "login_nodes": 8,
+    "partitions": 3,
+    "cpus_compute": 1260,
+    "memory_mb_per_node_real": 376000,
+    "memory_mb_compute_tres": 12948500,
+    "gpus_slurm_gres": 0,
+    "gpus_login5": 3
+  },
+  "access": {
+    "account": "cpa-ia",
+    "partitions_allowed": [
+      "cpulongc"
+    ],
+    "partitions_denied": [
+      "gpulongc",
+      "gputestc"
+    ],
+    "default_account": "none (blocked: AssocMaxSubmitJobLimit)"
+  },
+  "storage": {
+    "nfs": {
+      "server": "10.20.200.11",
+      "mounts": [
+        "/home/cimatec 120T",
+        "/opt/share 50T",
+        "/opt/fast 3T",
+        "/home/petrobr 120T"
+      ]
+    },
+    "lustre": {
+      "mds": "10.20.1.102@o2ib:10.20.1.103@o2ib",
+      "fs": "cls01063",
+      "mounts": [
+        "/scratch",
+        "/petrobr",
+        "/parceirosbr",
+        "/public"
+      ],
+      "size_tb": 1009,
+      "used_pct": 72
+    }
+  },
+  "network": {
+    "infiniband_rate_gb": 100,
+    "ipoib_subnet": "10.20.0.0/16",
+    "bond0": "192.168.19.5/24",
+    "enp1s0f0": "10.12.2.5/16"
+  }
+}

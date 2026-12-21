@@ -1,0 +1,215 @@
+{
+  "note": "Nenhum GRES de GPU registrado no Slurm em 2026-12-21; 3 GPUs V100-PCIE-32GB verificadas em login5 fora do Slurm.",
+  "slurm_gres": [
+    {
+      "node": "c171",
+      "partition": "gputestc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c174",
+      "partition": "gputestc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c177",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c183",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c186",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c189",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c192",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c195",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c198",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c201",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c216",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c219",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c222",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c225",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c231",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c234",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c237",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c240",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c243",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c246",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c249",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c255",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c256",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c257",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c258",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c259",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c260",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c261",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c262",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c263",
+      "partition": "cpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c264",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c267",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c270",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c273",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    },
+    {
+      "node": "c279",
+      "partition": "gpulongc",
+      "slurm_gres": "(null)",
+      "verified_in_slurm": false
+    }
+  ]
+}

@@ -80,7 +80,7 @@ RAID1 via `md126` sobre duas partições de 893 G (`sda3`, `sdb3`), com camada L
 | `/parceirosbr` | Lustre | 1009 T | 714 T | 285 T | 72% | `10.20.1.102@o2ib:10.20.1.103@o2ib:/cls01063/parceirosbr` |
 | `/public` | Lustre | 1009 T | 714 T | 285 T | 72% | `10.20.1.102@o2ib:10.20.1.103@o2ib:/cls01063/public` |
 
-Os quatro pontos Lustre compartilham a mesma statvia de OSTs (`cls01063`) e o mesmo par MDS, então os 1009 T/72% são a mesma capacidade vista quatro vezes — **não somar**.
+Os quatro pontos Lustre compartilham a mesma base de OSTs (`cls01063`) e o mesmo par MDS, então os 1009 T/72% são a mesma capacidade vista quatro vezes — **não somar**.
 
 Permissões de leitura verificadas no nó de login: `/home/cimatec` **sem leitura**, `/scratch` **sem leitura**, `/public` com leitura, `/petrobr` **sem leitura**, `/parceirosbr` **sem leitura**, `/opt/share` com leitura, `/opt/fast` com leitura. (Diretórios podem conter subpastas acessíveis; o teste foi no nível do ponto de montagem com `-r`.)
 

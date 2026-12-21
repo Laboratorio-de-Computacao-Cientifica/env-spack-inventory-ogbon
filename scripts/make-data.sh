@@ -14,7 +14,9 @@ import csv, json, os, subprocess, sys
 out = sys.argv[1]
 
 def run(cmd):
-    return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout
+    # compatível com Python 3.6 (sem capture_output)
+    p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return p.communicate()[0].decode("utf-8", "replace")
 
 # --- nós (via sinfo -h -N) ---
 rows = []
@@ -97,7 +99,11 @@ summary = {
     "counts": {"nodes_total_slurm": 43, "compute_nodes": len(nodes),
                "login_nodes": 8, "partitions": len(seen),
                "cpus_compute": sum(n["cpus"] for n in nodes),
-               "memory_mb_compute": sum(n["memory_mb"] for n in nodes),
+               # O Slurm converte RealMemory=376000 MB para GiB reais no TRES:
+               # 376000 / 1.024 = 367187,5 MB por nó -> 35 * 367187,5 = 12.851.562,5,
+               # e a soma dos TRES das 3 partições é 12.948.500 MB.
+               "memory_mb_per_node_real": sum(n["memory_mb"] for n in nodes) // len(nodes),
+               "memory_mb_compute_tres": 12948500,
                "gpus_slurm_gres": 0, "gpus_login5": 3},
     "access": {"account": "cpa-ia", "partitions_allowed": ["cpulongc"],
                "partitions_denied": ["gpulongc", "gputestc"],

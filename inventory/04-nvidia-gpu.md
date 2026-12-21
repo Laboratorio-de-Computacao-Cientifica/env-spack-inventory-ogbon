@@ -85,7 +85,7 @@ Módulos disponíveis (ver 08-software-stack.md) relevantes para GPU e aceleraç
 
 Diretórios acessíveis em `/opt/share/nvidia`: `hpc_sdk`, `tar_files`. `dcgm-exporter` existe em `/opt/share` mas **não foi possível ler** (permissão negada).
 
-Não foram encontrados módulos de `cudnn`, `nccl` ou de `nvidia-smi` isol precipitatedos na saída filtrada do `module avail`.
+Não foram encontrados módulos de `cudnn`, `nccl` ou de `nvidia-smi` isoladamente na saída filtrada do `module avail`.
 
 ## 4.5 Limitações e anonimização
 

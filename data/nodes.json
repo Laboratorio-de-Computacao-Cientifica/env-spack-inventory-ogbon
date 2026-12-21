@@ -1,0 +1,352 @@
+[
+  {
+    "node": "c171",
+    "partition": "gputestc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c174",
+    "partition": "gputestc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c177",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c183",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c186",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c189",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c192",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c195",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c198",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c201",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c216",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c219",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c222",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c225",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c231",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c234",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c237",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c240",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c243",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c246",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c249",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c255",
+    "partition": "cpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c256",
+    "partition": "cpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c257",
+    "partition": "cpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c258",
+    "partition": "cpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c259",
+    "partition": "cpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c260",
+    "partition": "cpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c261",
+    "partition": "cpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c262",
+    "partition": "cpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c263",
+    "partition": "cpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c264",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c267",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c270",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  },
+  {
+    "node": "c273",
+    "partition": "gpulongc",
+    "state": "alloc",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 36,
+    "cpus_idle": 0
+  },
+  {
+    "node": "c279",
+    "partition": "gpulongc",
+    "state": "idle",
+    "cpus": 36,
+    "memory_mb": 376000,
+    "gres": "(null)",
+    "cpus_alloc": 0,
+    "cpus_idle": 36
+  }
+]

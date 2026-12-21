@@ -1,0 +1,26 @@
+[
+  {
+    "partition": "gputestc",
+    "avail": "up",
+    "timelimit": "infinite",
+    "nodes": 2,
+    "state": "idle",
+    "nodelist": "c[171,174]"
+  },
+  {
+    "partition": "gpulongc",
+    "avail": "up",
+    "timelimit": "infinite",
+    "nodes": 24,
+    "state": "alloc,idle",
+    "nodelist": "c[177,183,186,222,231,234,237,243,246,273]"
+  },
+  {
+    "partition": "cpulongc",
+    "avail": "up",
+    "timelimit": "infinite",
+    "nodes": 9,
+    "state": "alloc,idle",
+    "nodelist": "c[255-262]"
+  }
+]

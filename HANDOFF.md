@@ -1,106 +1,150 @@
-# HANDOFF — skills-agents
+# HANDOFF — Inventário do cluster HPC OGBON
 
-> Última atualização: **2026-12-15**
-> Estado geral: equipe de 8 agentes de HPC em `.github/agents/` criada conforme `docs/memorial-equipe-agentes-hpc.md`, com `AGENTS.md` novo, `README.md` atualizado e symlink de `slurm-job-assistant` restaurado em `.github/skills/`. Alterações ainda **não commitadas**.
-> Sessão/agente: GitHub Copilot · Nó de trabalho: `mgt1`
+> Última atualização: **2026-12-21 19:30 (-03:00)**
+> Estado geral: **inventário completo em v1.0**, não commitado.
+> Sessão/agente: GitHub Copilot (modo `00 Orquestrador HPC`) · Nó de trabalho: `login5`
+> Idioma: português (pt-BR)
 
 ## 1. Identificação
 
-- Repositório: `skills-agents` — https://github.com/wvianna/skills-agents
-- Diretório local: `/home/william.vianna/spack/env-skill`
-- Branch: `master` (HEAD `7945403`, 1 commit à frente de `origin/master`)
-- Responsável: William da Silva Vianna
+- Repositório local: `/home/cimatec/william.vianna/env-spack/env-spack-inventory-ogbon`
+- Branch: `main` (HEAD `406c3b7`), `origin/main` remoto
+- Responsável: William da Silva Vianna (`william.vianna`, uid 9763)
+- Cluster inventariado: **OGBON** (`ClusterName=ogbon`) — **não** é o HPC Escola de Sagres
+- Gerenciador: Slurm 23.11.1-BullSequana.1.1 · SO: RHEL 8.8
 
 ## 2. Objetivo do usuário
 
-Manter uma coleção de skills de agentes (Copilot/Claude Code) organizada, documentada e licenciada.
+Implementar `docs/memorial.md`: levantamento técnico do cluster HPC OGBON,
+produzindo `README.md` + inventário, diagramas, figuras, dados e relatório,
+com autorização explícita para executar comandos Slurm a fim de obter os dados.
 
-## 3. Requisitos originais
+## 3. Requisitos originais (memorial) e status
 
-| ID | Requisito | Status |
+| Etapa | Status | Artefato |
 |---|---|---|
-| R-001 | Criar `.gitignore` adequado ao conteúdo do repo | CONCLUÍDO |
-| R-002 | Criar `README.md` descrevendo estrutura e skills | CONCLUÍDO |
-| R-003 | Definir licença MIT | CONCLUÍDO |
-| R-004 | Documentar a diferença entre `.github/` e `.agents/` | CONCLUÍDO (no README) |
-| R-005 | Proibir agentes de inventar requisito/dado; perguntar ao usuário se o pedido for inconsistente ou incompleto | CONCLUÍDO (seção "Não inventar: perguntar" em `copilot-instructions.md` + regra em cada agente) |
-| R-006 | Instalar no repo a skill `firecrawl/anydoc` (`convert-documents-to-markdown`) com instruções de instalação dos conversores | CONCLUÍDO — `SKILL.md` local já era idêntico ao upstream (verificado por `diff`) + linha local de ponteiro; novo symlink em `.github/skills/` e `INSTALL.md` local com as vias npx/npm/PyPI/cargo e fallback `pandoc`/`libreoffice` |
-| R-007 | Criar a equipe de agentes HPC conforme `docs/memorial-equipe-agentes-hpc.md` (8 perfis, gates, leitura seletiva, `AGENTS.md`) | CONCLUÍDO — 8 perfis em `.github/agents/`, `AGENTS.md` criado, `README.md` atualizado, symlink `slurm-job-assistant` restaurado |
+| 1 — Sessão atual | CONCLUÍDO | `inventory/01-session.md` |
+| 2 — Arquitetura do cluster | CONCLUÍDO | `inventory/02-cluster-topology.md` |
+| 3 — Caracterização dos nós | CONCLUÍDO (parcial por falta de acesso) | `inventory/03-node-details.md` |
+| 4 — GPUs e ambiente NVIDIA | CONCLUÍDO (parcial: GPUs dos nós `gpu*` = NÃO DISPONÍVEL) | `inventory/04-nvidia-gpu.md` |
+| 5 — Inventário do Slurm | CONCLUÍDO | `inventory/05-slurm.md` |
+| 6 — Recursos da conta atual | CONCLUÍDO | `inventory/06-user-access.md` |
+| 7 — Spack | CONCLUÍDO | `inventory/07-spack.md` |
+| 8 — Outros softwares | CONCLUÍDO | `inventory/08-software-stack.md` |
+| 9 — Acesso e armazenamento | CONCLUÍDO | `inventory/09-access-and-storage.md` |
+| 10 — Organização do projeto | CONCLUÍDO | estrutura criada |
+| 11 — Script de inventário | CONCLUÍDO e executado | `scripts/inventory.sh` (60 saídas em `data/raw/`) |
+| 12 — Diagramas Mermaid | CONCLUÍDO (6 diagramas) | `diagrams/*.mmd` |
+| 13 — Figuras SVG | CONCLUÍDO (4 SVG) | `images/*.svg` |
+| 14 — README.md | CONCLUÍDO (1.044 linhas, 18 seções, 6 blocos Mermaid) | `README.md` |
+| 15 — Relatório consolidado | CONCLUÍDO | `reports/inventory-summary.md` |
+| 16 — Validação | CONCLUÍDO | ver seção 6 |
+| 17 — Relatório final ao usuário | PENDENTE | a entregar nesta sessão |
 
-## 4. Estrutura do repositório
+## 4. Decisões técnicas registradas
 
-```
-.github/skills/   # 4 skills + symlink slurm-job-assistant
-                  #   sdd-software, artigo-cientifico-latex,
-                  #   monografia-engenharia-latex, ai-prompt-engineering-safety-review,
-                  #   convert-documents-to-markdown (symlink), slurm-job-assistant (symlink)
-.agents/skills/   # 3 skills: spack-hpc-environment, convert-documents-to-markdown,
-                  #             slurm-job-assistant
-.github/agents/   # 8 perfis: 00 orquestrador, 10 planejador SDD, 20 Spack, 30 Slurm,
-                  #             40 desenvolvedor, 50 testes/validacao, 60 documentador,
-                  #             70 revisor/seguranca
-.github/copilot-instructions.md   # regras comuns dos agentes
-AGENTS.md         # catálogo dos perfis e regras de delegação
-HANDOFF.md        # estado e continuidade entre sessões
-docs/             # memoriais de criação e relatório de implementação
-images/           # QR code usado no README
-```
+| Decisão | Motivo |
+|---|---|
+| `data/raw/` adicionado ao `.gitignore` | Saída bruta regenerável por `scripts/inventory.sh`; 60 arquivos por execução |
+| `scripts/make-data.sh` criado além do memorial | Memorial pede `data/*.json`; script os gera a partir do Slurm (somente leitura) |
+| `data/*.json` derivados do Slurm em tempo de execução | Evita valores escritos à mão; garante reexecução |
+| `scripts/make-data.sh` usa `subprocess.Popen` | Python do cluster é **3.6** — `subprocess.run(capture_output=...)` não existe |
+| Sondagem `srun -A cpa-ia -p cpulongc` executada | Autorizada pelo usuário; confirmou hardware e ausência de GPU em `c263` |
+| Sondagem `srun -A cpa-ia -p gpulongc/gputestc` tentada | Rejeitada pelo Slurm — registrada como evidência do bloqueio, não repetida |
+| GPUs dos nós `gpu*` marcadas **NÃO DISPONÍVEL** | Não verificado; nenhum modelo inferido do nome da partição |
+| CUDA Runtime marcado `HIPÓTESE:` | Inferido da presença do toolkit; não carregado/verificado |
+| SVG escritos à mão | `mmdc` ausente no cluster; SVG vetorial direto atende o memorial |
 
-Formato: cada skill é uma pasta com `SKILL.md` (frontmatter `name` + `description`) e, opcionalmente, `references/`, `rules/`, `templates/`, `workflows/`, `scripts/`, `profiles/`.
+## 5. Dados-chave verificados (2026-12-21)
 
-## 5. Arquivos criados/alterados nesta sessão
+| Item | Valor |
+|---|---|
+| Nós cadastrados no Slurm | 43 (35 computação + 8 login) |
+| Partições | 3 — `cpulongc` (9 nós/324 CPUs), `gpulongc` (24/864), `gputestc` (2/72) |
+| CPUs de computação | 1.260 (36 por nó, 1 thread/core) |
+| Memória por nó | 376.000 MB (TRES total 12.948.500 MB) |
+| GPUs no Slurm (GRES) | **0** — `Gres=(null)` em todos os 43 nós |
+| GPUs em `login5` | 3 × Tesla V100-PCIE-32GB (CC 7.0) |
+| Driver / CUDA / NVCC | 560.35.03 / 12.6 (`/usr/local/cuda-12.6`) / 12.6.77 (fora do `PATH`) |
+| Conta do usuário | `cpa-ia` (QOS `normal`, `GrpTRES=node=4`), autorizada só em `cpulongc` |
+| Conta default | `none` — `MaxTRES=cpu=0,node=0` → `AssocMaxSubmitJobLimit` |
+| Controladores | `mngt0-1` DOWN · `mngt0-2` UP |
+| Nós de login no Slurm | 8 × `DOWN+NOT_RESPONDING` |
+| Spack | apenas clone pessoal `~/spack` (1.3.0.dev0), 0 pacotes, 0 ambientes |
+| Lmod | 8.7.49, 239 módulos, nenhum carregado |
+| Rede | InfiniBand 100 Gb/s (`mlx5_2`), IPoIB `10.20.0.0/16`, `bond0` `192.168.19.0/24` |
+| Armazenamento | NFSv4 `10.20.200.11` (4 mounts) + Lustre `cls01063` via `@o2ib` (4 mounts, 1009 T) |
+
+## 6. Validações executadas
+
+| Validação | Resultado |
+|---|---|
+| `scripts/inventory.sh` executado | 60 arquivos em `data/raw/20261221-193012/`, `00-limitations.log` sem `[AUSENTE]` |
+| `scripts/make-data.sh data` executado | `OK: 35 nós, 3 partições -> data` |
+| JSON parse | 5/5 arquivos válidos (`nodes`, `partitions`, `gpus`, `software`, `inventory-summary`) |
+| XML dos SVG | 4/4 válidos (`ElementTree.parse`) |
+| Links internos do README | 18 âncoras + 6 `.mmd` + 4 `.svg` + `reports/` + `LICENSE`, todos existentes |
+| Blocos Mermaid no README | 6 |
+| Contagem de nós | 43 no `scontrol`, 35 no `sinfo -h -N` (login fora de partição) |
+| Cross-check conta | `sacctmgr show assoc` confirma só `cpa-ia`/`cpulongc` |
+| `git diff --check` | pendente de rodar antes do commit |
+
+## 7. Arquivos criados/alterados nesta sessão
 
 | Arquivo | Papel |
 |---|---|
-| `.github/agents/00-orquestrador-hpc.agent.md` | orquestra etapas, delega subagentes, controla gates e grava `HANDOFF.md` |
-| `.github/agents/10-planejador-sdd.agent.md` | requisitos, escopo e critérios via `sdd-software` |
-| `.github/agents/20-especialista-spack.agent.md` | ambiente Spack reprodutível via `spack-hpc-environment` |
-| `.github/agents/30-especialista-slurm.agent.md` | recursos e `sbatch` via `slurm-job-assistant` |
-| `.github/agents/40-desenvolvedor.agent.md` | implementação do escopo aprovado |
-| `.github/agents/50-testes-validacao.agent.md` | testes e evidências local/simulado/cluster |
-| `.github/agents/60-documentador-tecnico.agent.md` | README e documentação técnica |
-| `.github/agents/70-revisor-seguranca.agent.md` | revisão somente leitura via `git diff` |
-| `AGENTS.md` | catálogo dos 8 perfis, delegação, gates e regras de contexto |
-| `README.md` | estrutura, tabela de perfis, fluxo Mermaid e documentação atualizados |
-| `.github/skills/slurm-job-assistant` | symlink restaurado para `.agents/skills/slurm-job-assistant` |
+| `README.md` | **produto principal** — 18 seções, 6 Mermaid, 4 SVG, tabelas, exemplos |
+| `inventory/01-session.md` … `09-access-and-storage.md` | 9 documentos de inventário |
+| `diagrams/*.mmd` (6) | arquitetura, nós, partições, acesso, software, fluxo |
+| `images/*.svg` (4) | overview, resources, software-stack, workflow |
+| `data/*.json` (5) | nodes, partitions, gpus, software, inventory-summary |
+| `data/raw/20261221-193012/` (60) | saída bruta do `inventory.sh` — **gitignored** |
+| `scripts/inventory.sh` | coleta somente-leitura (60 arquivos) |
+| `scripts/make-data.sh` | gera `data/*.json` a partir do Slurm (Python 3.6 compatível) |
+| `reports/inventory-summary.md` | relatório consolidado (10 seções) |
+| `.gitignore` | acrescentada linha `data/raw/` |
+| `HANDOFF.md` | este arquivo (reescrito para o inventário) |
 
-Arquivos deletados no working tree pelo usuário (não recriados): os 5 perfis antigos
-(`00-coordenador-hpc`, `10-implementador-software`, `40-revisor-hpc` etc.) e
-`docs/memorial-criacao-agentes.md`.
+**Não alterado:** `docs/memorial.md`, `AGENTS.md`, `LICENSE`, `.agents/`, `.github/`.
 
-## 6. Pendências
+## 8. Pendências
 
 | ID | Pendência | Observação |
 |---|---|---|
-| P-001 | Commitar `README.md`, `HANDOFF.md`, `copilot-instructions.md`, os 5 agentes, o symlink de `convert-documents-to-markdown` e o `INSTALL.md` | CONCLUÍDO nos commits `74f7c8e` e `b75a402` |
-| P-002 | Enviar o commit (`git push`) | CONCLUÍDO — `master` e `origin/master` em `b75a402` |
-| P-003 | Adicionar cabeçalho de licença nos `SKILL.md` | opcional, não solicitado |
-| P-004 | Definir licença dos templates de terceiros, se houver | não verificada a origem de cada skill |
-| P-005 | Executar os 11 cenários de `tests/scenarios/` | comportamento agêntico; nenhum executado |
-| P-006 | Preencher perfil real em `profiles/` | depende de descoberta read-only autorizada |
-| P-007 | Validar `sbatch --test-only` com autorização | Gate A5 |
-| P-008 | Confirmar os 8 agentes no seletor do VS Code | `.github/agents/*.agent.md`; validar frontmatter com `yaml.safe_load` |
-| P-009 | Registrar a arquitetura dos agentes em `agents.md` | CONCLUÍDO em `AGENTS.md` (catálogo) e no README |
-| P-010 | Commitar a nova equipe (`AGENTS.md`, 8 agentes, `README.md`, `HANDOFF.md`, symlink) | aguarda pedido explícito do usuário |
+| P-101 | `git add` + commit do inventário | Aguarda pedido explícito do usuário (regra do repo) |
+| P-102 | Enviar o commit (`git push`) | Idem |
+| P-103 | `git diff --check` antes do commit | Não executado ainda |
+| P-104 | Verificar GPUs dos 26 nós `gpulongc`/`gputestc` | Bloqueado: conta `cpa-ia` sem associação; requer liberação administrativa |
+| P-105 | Solicitar registro da GRES de GPU no Slurm | Hoje `Gres=(null)` em todos os nós → `--gres=gpu` inviável |
+| P-106 | Investigar `mngt0-1` DOWN e `login1`–`login8` NOT_RESPONDING | Requer ação administrativa |
+| P-107 | Hardware dos 34 nós `c*` além de `c263` | Requer sondagem autorizada na partição |
+| P-108 | `pip list` para pacotes Python científicos | Não executado — fora do escopo desta rodada |
+| P-109 | Conversões SVG → PNG/PDF (se desejado para publicação) | `mmdc`/ferramentas ausentes no cluster |
 
-## 7. Notas para quem continuar
+## 9. Próximo agente e próxima ação
 
-- Não existe `package.json`, Makefile ou CI — é repositório de conteúdo (Markdown + scripts shell), sem build.
-- Os scripts em `.agents/skills/spack-hpc-environment/scripts/` não foram executados/validados nesta sessão.
-- A divisão `.github/` vs `.agents/` é apenas de **onde o cliente procura**: mesma skill precisa ser duplicada ou linkada para ser visível nos dois.
-- `slurm-job-assistant` é canônica em `.agents/skills/` e exposta por symlink em `.github/skills/`.
-- Tutorial de referência clonado em `~/spack/tutorial-slurm-benchmarks-cpuXgpu` (fora do repo); o `AGENTS.md` dele trata de ESP8266, não do tutorial Slurm.
-- Os testes da skill usam `mktemp` e não escrevem no repositório.
-- Idioma do repositório: português (pt-BR).
-- Agentes: `.github/agents/` (00 orquestrador, 10 planejador SDD, 20 Spack, 30 Slurm, 40 desenvolvedor, 50 testes/validação, 60 documentador, 70 revisor/segurança). O gestor de gates está incorporado ao `00-orquestrador-hpc`.
-- Regras comuns dos agentes: `.github/copilot-instructions.md`; catálogo e delegação: `AGENTS.md`; não duplicar nos perfis.
-- Arquitetura e diagramas dos agentes: README, seção "Agentes de IA para HPC".
-- `convert-documents-to-markdown`: `SKILL.md` é o upstream `firecrawl/anydoc` **mais uma linha local** apontando `INSTALL.md` (re-aplicar após resync com o upstream); `INSTALL.md` é local (instruções de conversor). Exposição ao Copilot por symlink, igual a `slurm-job-assistant`. Nenhum conversor foi instalado nem executado nesta sessão; a máquina já tem Node v26, `pandoc` e `libreoffice`.
+- **Próximo agente:** `60-documentador-tecnico` (revisão editorial do README e
+  eventual geração de PDF) ou `00-orquestrador-hpc` (encerramento e commit).
+- **Próxima ação concreta:** apresentar o relatório final ao usuário (memorial,
+  etapa 17) e, se solicitado, executar `git add` + commit do inventário.
+- **Gate aplicável:** commit/push exigem pedido explícito do usuário.
+- **Bloqueio conhecido:** `srun`/`sbatch` em `gpulongc`/`gputestc` retorna
+  `Invalid account or account/partition combination specified`; sem `-A cpa-ia`
+  retorna `AssocMaxSubmitJobLimit`.
 
-## 8. Verificação rápida do estado
+## 10. Verificação rápida do estado
 
 ```bash
 git status --short
-git log --oneline -3
-ls -l .github/skills
+ls inventory diagrams images data reports scripts
+bash scripts/make-data.sh data
+./scripts/inventory.sh            # grava em data/raw/<timestamp>/
 ```
+
+## 11. Histórico
+
+| Data | Estado |
+|---|---|
+| 2026-12-19 | Sonda de hardware em `c263` (job `797119`), primeiro inventário de nós/partições (em `~/inventario5`) |
+| 2026-12-15 | HANDOFF anterior — projeto `skills-agents` (8 agentes HPC, skills), substituído por este |
+| 2026-12-21 19:13–19:30 | **v1.0** — inventário completo do cluster OGBON a partir de `login5` |
